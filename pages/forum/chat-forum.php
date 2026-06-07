@@ -7,9 +7,8 @@
     $userId = $_SESSION["id_user"];
 
     $query = "SELECT u.id_user, u.username, u.foto, f.judul_forum, k.tanggal_komentar, k.isi_komentar FROM 
-    komentar_forum AS k
-    JOIN user AS u ON u.id_user = k.id_user
-    JOIN forum AS f ON f.id_forum = k.id_forum
+    komentar_forum AS k INNER JOIN user AS u ON u.id_user = k.id_user
+    INNER JOIN forum AS f ON f.id_forum = k.id_forum
     WHERE f.id_forum = '$forumId' ORDER BY k.id_komentar
     ";
 

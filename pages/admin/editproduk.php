@@ -53,7 +53,6 @@ if(isset($_GET['data'])){
 
     <!-- Main content -->
     <section class="content">
-
     <div class="card card-info">
       <div class="card-header">
         <h3 class="card-title"style="margin-top:5px;"><i class="far fa-list-alt"></i> Form Edit Data Produk</h3>

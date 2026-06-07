@@ -407,21 +407,9 @@
       </a>
     </section>
   </main>
-
-  <footer>
-    <small>© 2025 Your Find Glow. All Rights Reserved</small>
-    <div class="author" aria-label="Author credit">
-      By NAT [NEVA AWALIA TIARA].
-    </div>
-    <img 
-      src="https://placehold.co/48x48?text=Logo&font=montserrat&bg=47562e&fg=f3f2eb" 
-      alt="Logo of Find Your Glow App with stylish floral design" 
-      loading="lazy"
-      width="48" height="48"
-      onerror="this.style.display='none';"
-    />
-  </footer>
 </body>
 </html>    
 
-<?php include_once('../../components/footer.php'); ?>
+<?php 
+  require('../../components/footer.php');
+?>

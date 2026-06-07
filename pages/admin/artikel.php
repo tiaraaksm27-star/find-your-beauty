@@ -85,6 +85,7 @@ mysqli_query($koneksi,$sql_dp);
                         <th width="20%">Kategori Artikel</th>
                         <th width="20%">Penulis</th>
                         <th width="20%">Tanggal Terbit</th>
+                        <th width="20%">Foto Artikel</th>
                         <th width="15%"><center>Aksi</center></th>
                       </tr>
                     </thead>

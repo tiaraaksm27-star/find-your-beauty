@@ -39,7 +39,7 @@ if (isset($_POST['login'])) {
                 header("Location: ../admin/profil.php");
                 exit;
         } else {
-            header("Location: ../products/product.php");
+            header("Location:/find-your-beauty/index.php");
                 exit;
         }
     } else {

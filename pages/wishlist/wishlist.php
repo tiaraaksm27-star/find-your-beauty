@@ -14,8 +14,8 @@
 
       
       $query = "SELECT wishlist.id_wishlist, produk.* FROM wishlist
-      JOIN user ON user.id_user = wishlist.id_user
-      JOIN produk ON produk.id_produk = wishlist.id_produk
+      INNER JOIN user ON user.id_user = wishlist.id_user
+      INNER JOIN produk ON produk.id_produk = wishlist.id_produk
       WHERE user.id_user = '$idUser'";
 
       $result = mysqli_query($koneksi, $query);
@@ -29,9 +29,7 @@
 
    if (isset($_GET["delete"])) {
       $id = $_GET["delete"];
-       $query = "DELETE FROM wishlist WHERE
-    id_wishlist = $id
-    ";
+       $query = "DELETE FROM wishlist WHERE id_wishlist = $id";
     mysqli_query($koneksi, $query);
 
    header("Location: wishlist.php");

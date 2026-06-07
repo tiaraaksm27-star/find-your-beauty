@@ -262,36 +262,29 @@ if (isset($_GET["category"])) {
 
   $query = "SELECT * FROM produk WHERE kategori_produk = '$category' ORDER BY sub_kategori ASC, nama_produk ASC";
   $produk = query($query);
-
-  $produk_by_sub = [];
-
-foreach ($produk as $item) {
-  $sub = $item['sub_kategori'] ?? 'Lainnya';
-  $produk_by_sub[$sub][] = $item;
 }
-
-}
-
-
-
 ?>
+
+
 <main>
-  
-  <h2 class="section-title" aria-label="Section Title <?= strtoupper($category) ?>" tabindex="0"><?= strtoupper($category) ?></h2>
+  <h2 class="section-title" aria-label="Section Title <?= strtoupper($category) ?>" tabindex="0">
+    <?= strtoupper($category) ?>
+  </h2>
+  <!-- Tombol back -->
+    <div style="text-align: center; margin-bottom: 20px;">
+      <a href="javascript:history.back()" class="inline-block mb-4 bg-[#4a503d] text-[#d9d9c3] text-xs sm:text-sm font-semibold rounded-full px-4 py-1 hover:bg-[#3a3a2e] transition">
+  ← Back</a>
+    </div>
 
-  <?php foreach ($produk_by_sub as $sub => $items) : ?>
-    <section aria-labelledby="<?= strtolower(str_replace(' ', '', $sub)) ?>-label" class="product-row">
-      <div class="product-row-label" id="<?= strtolower(str_replace(' ', '', $sub)) ?>-label"><?= htmlspecialchars($sub) ?></div>
-
-      <?php foreach ($items as $produk) : ?>
-        <div class="product-card">
-          <a href="detail/detail-product.php?produk=<?=$produk['id_produk']?>">
-          <img src="../admin/foto_produk/<?= $produk['foto_produk'] ?>" alt="<?= $produk['nama_produk'] ?>" loading="lazy" />
-          </a>
-        </div>
-      <?php endforeach; ?>
-    </section>
-  <?php endforeach; ?>
+  <div class="product-grid">
+    <?php foreach ($produk as $produk_item) : ?>
+      <div class="product-card">
+        <a href="detail/detail-product.php?id_produk=<?= $produk_item['id_produk'] ?>">
+          <img src="../admin/foto_produk/<?= $produk_item['foto_produk'] ?>" alt="<?= htmlspecialchars($produk_item['nama_produk']) ?>" loading="lazy" />
+        </a>
+      </div>
+    <?php endforeach; ?>
+  </div>
 </main>
 
 <?php 
